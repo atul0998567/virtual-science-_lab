@@ -1,0 +1,87 @@
+/* Soap in Hard and Soft Water Experiment Specific Styles */
+
+.workspace-area .liquid-container {
+    position: absolute;
+    bottom: 20px; /* Adjust as needed */
+    background-color: #f0f8ff; /* Default water color (light blue) */
+    border: 2px solid #a7d9f7;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column-reverse; /* To make lather rise from bottom */
+    align-items: center;
+    justify-content: flex-start;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#hard-water-beaker {
+    width: 120px;
+    height: 150px;
+    left: 15%;
+}
+
+#soft-water-beaker {
+    width: 120px;
+    height: 150px;
+    left: 60%;
+}
+
+.liquid-container span {
+    position: absolute;
+    top: -25px; /* Position above beaker */
+    color: #3f51b5;
+    font-weight: 600;
+    font-size: 0.9em;
+}
+
+.liquid-fill {
+    width: 100%;
+    /* Height will be set by JS */
+    background-color: #e0f8ff; /* Light blue water */
+    transition: background-color 0.5s ease;
+}
+
+.lather-display {
+    width: 90%; /* Lather fills most of the container */
+    background: linear-gradient(to top, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.5));
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    /* Height will be set by JS */
+    position: absolute;
+    bottom: 0;
+    left: 5%;
+    opacity: 0;
+    transition: height 0.5s ease-out, opacity 0.5s ease-out;
+    pointer-events: none; /* Allow clicks to pass through to the liquid container */
+    box-shadow: 0 -2px 10px rgba(255, 255, 255, 0.3);
+}
+
+.lather-display.active {
+    opacity: 1;
+}
+
+/* Lather Comparison Chart */
+.lather-comparison-chart-container {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    text-align: center;
+}
+
+.lather-comparison-chart-container h3 {
+    color: #3f51b5;
+    margin-bottom: 15px;
+}
+
+/* Output Area Specifics */
+#hard-water-lather, #soft-water-lather {
+    font-size: 1.2em;
+    font-weight: 600;
+    color: #0d47a1;
+}
+
+/* Tool image adjustments for better visibility */
+.tool-item img {
+    background-color: #ffffff;
+    padding: 5px;
+    border-radius: 8px;
+}

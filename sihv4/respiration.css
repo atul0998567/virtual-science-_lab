@@ -1,0 +1,120 @@
+/* Respiration Experiment Specific Styles */
+
+.respiration-setup {
+    background-color: #f7fcf5; /* Very light green for the setup area */
+    border: 2px dashed #b2dfdb;
+    position: relative;
+    overflow: hidden;
+}
+
+.flask-display,
+.test-tube-display {
+    position: absolute;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+}
+
+#conical-flask-display {
+    width: 100px;
+    height: 120px;
+    left: 15%;
+    bottom: 20px;
+    border-radius: 50px 50px 5px 5px;
+}
+
+#test-tube-display {
+    width: 60px;
+    height: 150px;
+    left: 70%;
+    bottom: 20px;
+    border-radius: 30px 30px 5px 5px;
+}
+
+.flask-display .liquid-fill,
+.test-tube-display .liquid-fill {
+    width: 100%;
+    /* Height will be set by JS */
+    background-color: transparent; /* Initial: clear */
+    transition: background-color 0.5s ease;
+}
+
+.seeds-display {
+    position: absolute;
+    width: 80%;
+    height: 20%;
+    background-color: #a3e635; /* Green for seeds */
+    border-radius: 50%;
+    bottom: 0%;
+    left: 10%;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.seeds-display.active {
+    opacity: 1;
+}
+
+.cork {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 15px;
+    background-color: #8b4513; /* Brown for cork */
+    border-radius: 5px;
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.cork.active {
+    opacity: 1;
+}
+
+.delivery-tube-display {
+    position: absolute;
+    width: 150px;
+    height: 5px;
+    background-color: #696969; /* Grey for tube */
+    top: 60px;
+    left: 35%;
+    transform: rotate(10deg);
+    border-radius: 2px;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: 5;
+}
+
+.delivery-tube-display.active {
+    opacity: 1;
+}
+
+/* CO2 Level Chart */
+.co2-level-chart-container {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    text-align: center;
+}
+
+.co2-level-chart-container h3 {
+    color: #3f51b5;
+    margin-bottom: 15px;
+}
+
+/* Lime Water Status */
+#lime-water-status {
+    font-weight: 600;
+    color: #0d47a1;
+    font-size: 1.2em;
+}
+
+/* Tool image adjustments for better visibility */
+.tool-item img {
+    background-color: #ffffff;
+    padding: 5px;
+    border-radius: 8px;
+}

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acid-Base Indicators Experiment - Virtual Science Lab</title>
+    <link rel="stylesheet" href="style.css"> <!-- Global styles -->
+    <link rel="stylesheet" href="acid-base.css"> <!-- Experiment-specific styles -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <a href="index.html" class="back-button" title="Back to Homepage"><i class="fas fa-arrow-left"></i> Home</a>
+            <h1>Acid-Base Indicators Experiment</h1>
+            <p>Observe fascinating color changes to identify acids and bases</p>
+        </div>
+    </header>
+
+    <main class="experiment-container container">
+        <!-- Left Panel: Lab Workspace -->
+        <section class="lab-workspace-panel">
+            <h2>Virtual Lab Workspace</h2>
+            <div class="lab-tools-palette">
+                <h4>Drag & Drop Tools:</h4>
+                <div class="tool-item" id="tool-beaker" draggable="true" data-tool-type="beaker">
+                    <img src="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\' class=\'lucide lucide-flask-conical\'%3E%3Cpath d=\'M10 16V8a2 2 0 0 1 4 0v8\'/%3E%3Cpath d=\'M5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2\'/%3E%3Cpath d=\'M7 16h10\'/%3E%3Cpath d=\'M12 8V2\'/%3E%3C/svg%3E" alt="Beaker">
+                    <span>Beaker</span>
+                </div>
+                <div class="tool-item" id="tool-test-tube" draggable="true" data-tool-type="test-tube">
+                    <img src="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\' class=\'lucide lucide-test-tube\'%3E%3Cpath d=\'M12 2v10\'/%3E%3Cpath d=\'M5.7 12.7L2 22h20l-3.7-9.3a2 2 0 0 0-1.9-1.7H7.6a2 2 0 0 0-1.9 1.7Z\'/%3E%3C/svg%3E" alt="Test Tube">
+                    <span>Test Tube</span>
+                </div>
+                <div class="tool-item" id="tool-dropper" draggable="true" data-tool-type="dropper">
+                    <img src="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\' class=\'lucide lucide-droplet\'%3E%3Cpath d=\'M12 2.69l5.66 5.66a8 8 0 1 1-11.32 0l5.66-5.66Z\'/%3E%3C/svg%3E" alt="Dropper">
+                    <span>Dropper</span>
+                </div>
+                <div class="tool-item" id="tool-acid" draggable="true" data-tool-type="acid">
+                    <img src="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\' class=\'lucide lucide-flask-round\'%3E%3Cpath d=\'M10 16V8a2 2 0 0 1 4 0v8\'/%3E%3Cpath d=\'M5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2\'/%3E%3Cpath d=\'M7 16h10\'/%3E%3Cpath d=\'M12 2v6\'/%3E%3C/svg%3E" alt="Acid Bottle">
+                    <span>Acid</span>
+                </div>
+                <div class="tool-item" id="tool-base" draggable="true" data-tool-type="base">
+                    <img src="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\' class=\'lucide lucide-flask-round\'%3E%3Cpath d=\'M10 16V8a2 2 0 0 1 4 0v8\'/%3E%3Cpath d=\'M5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2\'/%3E%3Cpath d=\'M7 16h10\'/%3E%3Cpath d=\'M12 2v6\'/%3E%3C/svg%3E" alt="Base Bottle">
+                    <span>Base</span>
+                </div>
+                <div class="tool-item" id="tool-litmus" draggable="true" data-tool-type="litmus">
+                    <img src="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\' class=\'lucide lucide-sticky-note\'%3E%3Cpath d=\'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4l5 5h7Z\'/%3E%3Cpath d=\'M15 3v5h5\'/%3E%3C/svg%3E" alt="Litmus Paper">
+                    <span>Litmus Paper</span>
+                </div>
+                <div class="tool-item" id="tool-phenolphthalein" draggable="true" data-tool-type="phenolphthalein">
+                    <img src="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\' class=\'lucide lucide-flask\'%3E%3Cpath d=\'M9 2h6a2 2 0 0 1 2 2v2H7V4a2 2 0 0 1 2-2Z\'/%3E%3Cpath d=\'M12 17v5\'/%3E%3Cpath d=\'M16 6v8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6\'/%3E%3C/svg%3E" alt="Phenolphthalein">
+                    <span>Phenolphthalein</span>
+                </div>
+                <div class="tool-item" id="tool-methyl-orange" draggable="true" data-tool-type="methyl-orange">
+                    <img src="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\' class=\'lucide lucide-flask\'%3E%3Cpath d=\'M9 2h6a2 2 0 0 1 2 2v2H7V4a2 2 0 0 1 2-2Z\'/%3E%3Cpath d=\'M12 17v5\'/%3E%3Cpath d=\'M16 6v8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6\'/%3E%3C/svg%3E" alt="Methyl Orange">
+                    <span>Methyl Orange</span>
+                </div>
+            </div>
+            <div class="workspace-area" id="workspace">
+                <p class="drag-hint">Drag tools here to perform the experiment</p>
+                <div id="beaker-display" class="liquid-container hidden"></div>
+                <div id="test-tube-display" class="liquid-container hidden"></div>
+            </div>
+        </section>
+
+        <!-- Right Panel: Instructions, Output, Theory -->
+        <section class="info-panel">
+            <div class="panel-section">
+                <h2>Instructions</h2>
+                <div class="instructions-box">
+                    <p id="current-instruction">Welcome! Drag a Beaker and a solution (Acid or Base) to the workspace.</p>
+                    <div class="instruction-navigation">
+                        <button id="prev-step" class="btn secondary-btn" disabled>Previous</button>
+                        <button id="next-step" class="btn primary-btn">Next</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h2>Dynamic Output & Observations</h2>
+                <div class="output-area">
+                    <p>Current pH: <span id="ph-value">7.0</span></p>
+                    <p>Liquid Color: <span id="liquid-color-output" style="background-color: #f0f0f0; padding: 5px 10px; border-radius: 5px;">Neutral</span></p>
+                    <div class="observation-log" id="observation-log">
+                        <h4>Observations:</h4>
+                        <ul id="log-list"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Collapsible Theory Section -->
+            <div class="panel-section collapsible-panel">
+                <h2 class="collapsible-header">Theory <i class="fas fa-chevron-down"></i></h2>
+                <div class="collapsible-content">
+                    <p>Acid-base indicators are substances that change color with pH. They are weak acids or bases whose conjugate base or acid has a different color. This experiment demonstrates how common indicators like litmus paper, phenolphthalein, and methyl orange react to different pH levels.</p>
+                    <p><strong>Litmus paper:</strong> Turns red in acid, blue in base, and remains purple in neutral solutions.</p>
+                    <p><strong>Phenolphthalein:</strong> Colorless in acid, pink in neutral solutions, and magenta in basic solutions.</p>
+                    <p><strong>Methyl Orange:</strong> Red in acid, orange in neutral, and yellow in basic solutions.</p>
+                </div>
+            </div>
+
+            <!-- Collapsible Aim Section -->
+            <div class="panel-section collapsible-panel">
+                <h2 class="collapsible-header">Aim <i class="fas fa-chevron-down"></i></h2>
+                <div class="collapsible-content">
+                    <p>To identify acidic, basic, and neutral solutions using different acid-base indicators and observe their characteristic color changes.</p>
+                </div>
+            </div>
+
+            <!-- Quiz and Summary placeholders -->
+            <div class="panel-section">
+                <h2>Quiz</h2>
+                <div id="quiz-area">
+                    <p>Quiz will appear here after the experiment.</p>
+                    <button class="btn primary-btn" id="start-quiz-btn" disabled>Start Quiz</button>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h2>Summary</h2>
+                <div id="summary-area">
+                    <p>Experiment summary will be displayed here.</p>
+                    <button class="btn secondary-btn" id="download-pdf-btn" disabled>Download Summary (PDF)</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 Virtual Science Lab. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="acid-base.js"></script>
+</body>
+</html>

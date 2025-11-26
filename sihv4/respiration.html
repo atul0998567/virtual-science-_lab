@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Respiration Experiment - Virtual Science Lab</title>
+    <link rel="stylesheet" href="style.css"> <!-- Global styles -->
+    <link rel="stylesheet" href="respiration.css"> <!-- Experiment-specific styles -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <a href="index.html" class="back-button" title="Back to Homepage"><i class="fas fa-arrow-left"></i> Home</a>
+            <h1>Respiration Experiment</h1>
+            <p>Simulate CO₂ release and test with indicator</p>
+        </div>
+    </header>
+
+    <main class="experiment-container container">
+        <!-- Left Panel: Lab Workspace -->
+        <section class="lab-workspace-panel">
+            <h2>Virtual Lab Workspace</h2>
+            <div class="lab-tools-palette">
+                <h4>Drag & Drop Tools:</h4>
+                <div class="tool-item" id="tool-conical-flask" draggable="true" data-tool-type="conical-flask">
+                    <img src="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\' class=\'lucide lucide-flask-conical\'%3E%3Cpath d=\'M10 16V8a2 2 0 0 1 4 0v8\'/%3E%3Cpath d=\'M5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2\'/%3E%3Cpath d=\'M7 16h10\'/%3E%3Cpath d=\'M12 8V2\'/%3E%3C/svg%3E" alt="Conical Flask">
+                    <span>Conical Flask</span>
+                </div>
+                <div class="tool-item" id="tool-test-tube" draggable="true" data-tool-type="test-tube">
+                    <img src="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\' class=\'lucide lucide-test-tube\'%3E%3Cpath d=\'M12 2v10\'/%3E%3Cpath d=\'M5.7 12.7L2 22h20l-3.7-9.3a2 2 0 0 0-1.9-1.7H7.6a2 2 0 0 0-1.9 1.7Z\'/%3E%3C/svg%3E" alt="Test Tube">
+                    <span>Test Tube</span>
+                </div>
+                <div class="tool-item" id="tool-delivery-tube" draggable="true" data-tool-type="delivery-tube">
+                    <img src="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\' class=\'lucide lucide-pipe\'%3E%3Cpath d=\'M10 2c-3.9 0-7 3.1-7 7v6a7 7 0 0 0 7 7h4c3.9 0 7-3.1 7-7V9c0-3.9-3.1-7-7-7h-4Z\'/%3E%3Cpath d=\'M16 8h2a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2\'/%3E%3C/svg%3E" alt="Delivery Tube">
+                    <span>Delivery Tube</span>
+                </div>
+                <div class="tool-item" id="tool-lime-water" draggable="true" data-tool-type="lime-water">
+                    <img src="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\' class=\'lucide lucide-flask\'%3E%3Cpath d=\'M9 2h6a2 2 0 0 1 2 2v2H7V4a2 2 0 0 1 2-2Z\'/%3E%3Cpath d=\'M12 17v5\'/%3E%3Cpath d=\'M16 6v8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6\'/%3E%3C/svg%3E" alt="Lime Water">
+                    <span>Lime Water</span>
+                </div>
+                <div class="tool-item" id="tool-sprouted-seeds" draggable="true" data-tool-type="sprouted-seeds">
+                    <img src="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\' class=\'lucide lucide-leaf\'%3E%3Cpath d=\'M11 20A7 7 0 0 1 9.8 6.1C15.5 5 21 2 22 2s-5.32 5.32-8 9c-2.8 2.8-5 7-5 7H2c0 2.2.7 2.9 2 4a2 2 0 0 0 2 0h7Z\'/%3E%3C/svg%3E" alt="Sprouted Seeds">
+                    <span>Sprouted Seeds</span>
+                </div>
+            </div>
+            <div class="workspace-area respiration-setup" id="workspace">
+                <p class="drag-hint">Drag tools here to set up the experiment</p>
+                <div id="conical-flask-display" class="flask-display hidden">
+                    <div class="liquid-fill" style="height: 30%; background-color: transparent;"></div>
+                    <div class="seeds-display"></div>
+                    <div class="cork"></div>
+                </div>
+                <div id="test-tube-display" class="test-tube-display hidden">
+                    <div class="liquid-fill" style="height: 60%; background-color: #f0f0f0;"></div>
+                </div>
+                <div id="delivery-tube-display" class="delivery-tube-display hidden"></div>
+            </div>
+        </section>
+
+        <!-- Right Panel: Instructions, Output, Theory -->
+        <section class="info-panel">
+            <div class="panel-section">
+                <h2>Instructions</h2>
+                <div class="instructions-box">
+                    <p id="current-instruction">Welcome! Drag a Conical Flask and Sprouted Seeds to the workspace.</p>
+                    <div class="instruction-navigation">
+                        <button id="prev-step" class="btn secondary-btn" disabled>Previous</button>
+                        <button id="next-step" class="btn primary-btn">Next</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h2>Dynamic Output & Observations</h2>
+                <div class="output-area">
+                    <p>Lime Water Status: <span id="lime-water-status">Clear</span></p>
+                    <p>Time Elapsed: <span id="time-elapsed">0</span> seconds</p>
+                    <div class="co2-level-chart-container">
+                        <h3>CO₂ Level Over Time</h3>
+                        <canvas id="co2-level-chart"></canvas>
+                    </div>
+                    <div class="observation-log" id="observation-log">
+                        <h4>Observations:</h4>
+                        <ul id="log-list"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Collapsible Theory Section -->
+            <div class="panel-section collapsible-panel">
+                <h2 class="collapsible-header">Theory <i class="fas fa-chevron-down"></i></h2>
+                <div class="collapsible-content">
+                    <p>Respiration is a biochemical process in which living organisms convert glucose and oxygen into carbon dioxide, water, and energy (ATP).</p>
+                    <p>The chemical equation for aerobic respiration is: \( C_6H_{12}O_6 + 6O_2 \rightarrow 6CO_2 + 6H_2O + Energy \)</p>
+                    <p>Lime water (calcium hydroxide solution) turns milky/cloudy in the presence of carbon dioxide due to the formation of insoluble calcium carbonate: \( Ca(OH)_2(aq) + CO_2(g) \rightarrow CaCO_3(s) \downarrow + H_2O(l) \)</p>
+                </div>
+            </div>
+
+            <!-- Collapsible Aim Section -->
+            <div class="panel-section collapsible-panel">
+                <h2 class="collapsible-header">Aim <i class="fas fa-chevron-down"></i></h2>
+                <div class="collapsible-content">
+                    <p>To demonstrate that carbon dioxide is released during the process of respiration in sprouted seeds.</p>
+                </div>
+            </div>
+            <!-- Quiz and Summary placeholders -->
+            <div class="panel-section">
+                <h2>Quiz</h2>
+                <div id="quiz-area">
+                    <p>Quiz will appear here after the experiment.</p>
+                    <button class="btn primary-btn" id="start-quiz-btn" disabled>Start Quiz</button>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h2>Summary</h2>
+                <div id="summary-area">
+                    <p>Experiment summary will be displayed here.</p>
+                    <button class="btn secondary-btn" id="download-pdf-btn" disabled>Download Summary (PDF)</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 Virtual Science Lab. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <!-- Chart.js for graphing -->
+    <script src="respiration.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+/* General Body and Typography */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #e0f2f7, #c1e4ed);
+    /* Light blue gradient background */
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header Styles */
+.main-header {
+    background: linear-gradient(to right, #42a5f5, #2196f3);
+    /* Blue gradient */
+    color: #fff;
+    padding: 40px 0;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border-bottom-left-radius: 50px;
+    border-bottom-right-radius: 50px;
+}
+
+.main-header h1 {
+    font-size: 3.5em;
+    margin-bottom: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.main-header p {
+    font-size: 1.5em;
+    opacity: 0.9;
+}
+
+/* Experiment Grid */
+.experiment-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 50px 0;
+}
+
+/* Experiment Card */
+.experiment-card {
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.experiment-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.experiment-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 1px solid #eee;
+}
+
+.experiment-card h3 {
+    font-size: 1.8em;
+    color: #3f51b5;
+    /* Deeper blue for headings */
+    padding: 15px 20px 0;
+    margin: 0;
+}
+
+.experiment-card p {
+    font-size: 1em;
+    color: #666;
+    padding: 0 20px 15px;
+    flex-grow: 1;
+}
+
+.experiment-card .btn {
+    display: block;
+    width: calc(100% - 40px);
+    margin: 0 20px 20px;
+    padding: 12px 20px;
+    text-align: center;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* Buttons */
+.btn.primary-btn {
+    background: linear-gradient(to right, #4caf50, #8bc34a);
+    /* Green gradient */
+    color: #fff;
+    border: none;
+}
+
+.btn.primary-btn:hover {
+    background: linear-gradient(to right, #66bb6a, #aed581);
+    transform: translateY(-2px);
+}
+
+/* Footer Styles */
+.main-footer {
+    background: #333;
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.1);
+    border-top-left-radius: 50px;
+    border-top-right-radius: 50px;
+}
+
+.main-footer p {
+    margin: 0;
+    font-size: 0.9em;
+    opacity: 0.8;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-header h1 {
+        font-size: 2.5em;
+    }
+
+    .main-header p {
+        font-size: 1.2em;
+    }
+
+    .experiment-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .experiment-card {
+        margin: 0 10px;
+    }
+}

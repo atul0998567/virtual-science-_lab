@@ -1,0 +1,415 @@
+/* Experiment Page Layout */
+.back-button {
+    position: absolute;
+    top: 25px;
+    left: 20px;
+    background-color: #f0f0f0;
+    color: #3f51b5;
+    padding: 10px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.back-button:hover {
+    background-color: #e0e0e0;
+    transform: translateX(-3px);
+}
+
+.back-button .fas {
+    font-size: 1.1em;
+}
+
+.main-header {
+    position: relative;
+    /* To position back button */
+    padding-bottom: 20px;
+    /* Adjust for back button */
+}
+
+.experiment-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    padding: 30px 20px;
+    min-height: 70vh;
+}
+
+@media (max-width: 992px) {
+    .experiment-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Left Panel: Lab Workspace */
+.lab-workspace-panel {
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.lab-workspace-panel h2 {
+    color: #3f51b5;
+    font-size: 2em;
+    margin-top: 0;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 10px;
+}
+
+.lab-tools-palette {
+    background-color: #f8f8f8;
+    border-radius: 10px;
+    padding: 15px;
+    border: 1px dashed #ccc;
+    text-align: center;
+}
+
+.lab-tools-palette h4 {
+    color: #555;
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.1em;
+}
+
+.tool-item {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 10px;
+    padding: 10px;
+    background-color: #e3f2fd;
+    /* Light blue */
+    border: 1px solid #bbdefb;
+    border-radius: 10px;
+    cursor: grab;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    user-select: none;
+}
+
+.tool-item:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    background-color: #bbdefb;
+}
+
+.tool-item img {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.tool-item.highlight {
+    border-color: #4CAF50;
+    /* Green highlight */
+    box-shadow: 0 0 15px rgba(76, 175, 80, 0.5);
+    animation: pulse-border 1s infinite alternate;
+}
+
+@keyframes pulse-border {
+    from {
+        border-color: #4CAF50;
+    }
+
+    to {
+        border-color: #8bc34a;
+    }
+}
+
+.workspace-area {
+    flex-grow: 1;
+    border: 3px dashed #90caf9;
+    /* Blue dashed border */
+    border-radius: 15px;
+    background-color: #eaf8ff;
+    /* Very light blue */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 400px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.workspace-area.drag-over {
+    border-color: #2196f3;
+    background-color: #d0efff;
+}
+
+.workspace-area .drag-hint {
+    color: #999;
+    font-style: italic;
+    font-size: 1.2em;
+}
+
+.workspace-area .dropped-tool {
+    position: absolute;
+    /* Initial positioning handled by JS */
+    transition: all 0.2s ease-out;
+}
+
+/* Right Panel: Info and Controls */
+.info-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.panel-section {
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    padding: 25px;
+}
+
+.panel-section h2 {
+    color: #3f51b5;
+    font-size: 1.8em;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.instructions-box {
+    background-color: #e8f5e9;
+    /* Light green */
+    border: 1px solid #a5d6a7;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.instructions-box p {
+    font-size: 1.1em;
+    color: #388e3c;
+    /* Darker green */
+    margin-bottom: 15px;
+}
+
+.instruction-navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.btn.secondary-btn {
+    background: linear-gradient(to right, #ffa726, #fb8c00);
+    /* Orange gradient */
+    color: #fff;
+    border: none;
+}
+
+.btn.secondary-btn:hover {
+    background: linear-gradient(to right, #ffb74d, #ff9800);
+    transform: translateY(-2px);
+}
+
+.output-area {
+    background-color: #e1f5fe;
+    /* Lighter blue */
+    border: 1px solid #90caf9;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+}
+
+.output-area p {
+    font-size: 1.5em;
+    font-weight: 600;
+    color: #0d47a1;
+    /* Dark blue */
+    margin: 15px 0;
+}
+
+.control-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.control-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #3f51b5;
+    font-size: 1.1em;
+}
+
+input[type="range"] {
+    width: 100%;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 10px;
+    background: #ddd;
+    outline: none;
+    border-radius: 5px;
+    transition: opacity .2s;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #2196f3;
+    /* Blue thumb */
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #2196f3;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.ammeter-display {
+    width: 100px;
+    height: 100px;
+    border: 2px solid #333;
+    border-radius: 50%;
+    margin: 20px auto;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #eee;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.ammeter-display::before {
+    content: 'A';
+    position: absolute;
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #333;
+}
+
+.ammeter-needle {
+    position: absolute;
+    width: 2px;
+    height: 40px;
+    background-color: red;
+    transform-origin: bottom center;
+    transition: transform 0.5s ease-out;
+    bottom: 50%;
+    /* Center the pivot */
+    left: 50%;
+    margin-left: -1px;
+    /* Adjust for width */
+    transform: rotate(-90deg);
+    /* Initial position */
+}
+
+.graph-container {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    text-align: center;
+}
+
+.graph-container h3 {
+    color: #3f51b5;
+    margin-bottom: 15px;
+}
+
+/* Collapsible Panels */
+.collapsible-header {
+    background-color: #f5f5f5;
+    padding: 15px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.4em;
+    color: #3f51b5;
+    transition: background-color 0.3s ease;
+    margin-bottom: 0;
+    /* Override default h2 margin */
+}
+
+.collapsible-header:hover {
+    background-color: #e0e0e0;
+}
+
+.collapsible-header .fas {
+    transition: transform 0.3s ease;
+}
+
+.collapsible-header.active .fas {
+    transform: rotate(180deg);
+}
+
+.collapsible-content {
+    padding: 15px 20px;
+    border: 1px solid #eee;
+    border-top: none;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    display: none;
+    /* Hidden by default */
+    overflow: hidden;
+    background-color: #fdfdfd;
+}
+
+.collapsible-content p {
+    margin-bottom: 10px;
+    font-size: 0.95em;
+    color: #555;
+}
+
+.collapsible-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* Quiz and Summary Placeholders */
+#quiz-area,
+#summary-area {
+    background-color: #f0f4c3;
+    /* Light yellow-green */
+    border: 1px solid #cddc39;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+}
+
+#quiz-area p,
+#summary-area p {
+    color: #689f38;
+    /* Darker yellow-green */
+    font-style: italic;
+}
+
+#quiz-area .btn,
+#summary-area .btn {
+    margin-top: 15px;
+}
+
+/* Dropped tool styling in workspace */
+.workspace-area .tool-item {
+    position: absolute;
+    cursor: move;
+    /* Indicate it can be moved after dropping */
+    z-index: 10;
+    background-color: #d1c4e9;
+    /* Light purple for dropped tools */
+    border-color: #9575cd;
+}
+
+.workspace-area .tool-item:hover {
+    background-color: #b39ddb;
+}
